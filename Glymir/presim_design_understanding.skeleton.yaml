@@ -1,0 +1,76 @@
+skeleton_complete: true
+echoed_input_hash: ae970a21a0108aba38aad23492fd7bd49f74e32f255a53029a93dfb6a171fe96
+module: sync_fifo
+purpose: 'Synchronous FIFO with parameterised width and depth; full/empty detection via one-extra-wrap-bit pointer comparison, no occupancy counter.'
+parameters:
+- name: WIDTH
+  default: '8'
+  role: 'Data bus width in bits for both wr_data and rd_data ports.'
+- name: DEPTH
+  default: '16'
+  role: 'Number of storage entries; must be a power of two (used in $clog2 for pointer width).'
+interfaces:
+- name: write_port
+  protocol: custom
+  description: 'wr_en + wr_data input side; full flag backpressure output.'
+- name: read_port
+  protocol: custom
+  description: 'rd_en input side; rd_data + empty flag output side.'
+- name: clock_reset
+  protocol: custom
+  description: 'Single clk, active-low asynchronous rst_n.'
+state_elements:
+- name: mem
+  instance_path: ''
+  role: memory
+  reset_value: undefined
+  behavior: registered
+  width_expr: '[WIDTH-1:0][0:DEPTH-1]'
+- name: wr_ptr_r
+  instance_path: ''
+  role: pointer
+  reset_value: '0'
+  behavior: registered
+  width_expr: '[$clog2(DEPTH):0]'
+- name: rd_ptr_r
+  instance_path: ''
+  role: pointer
+  reset_value: '0'
+  behavior: registered
+  width_expr: '[$clog2(DEPTH):0]'
+combinational_outputs:
+- name: empty
+  expression: '(wr_ptr_r == rd_ptr_r)'
+- name: full
+  expression: '(wr_ptr_r[CNT_W-1] != rd_ptr_r[CNT_W-1]) && (wr_ptr_r[PTR_W-1:0] == rd_ptr_r[PTR_W-1:0])'
+registered_outputs:
+- name: rd_data
+  source: 'mem[rd_ptr_r[PTR_W-1:0]]'
+  reset_value: '0'
+guards:
+  write_enables:
+  - signal: wr_en
+    guard_condition: 'wr_en && !full'
+    updates:
+    - mem
+    - wr_ptr_r
+  read_enables:
+  - signal: rd_en
+    guard_condition: 'rd_en && !empty'
+    updates:
+    - rd_data
+    - rd_ptr_r
+simultaneous_enables:
+  possible: true
+  ordering_note: 'Simultaneous wr_en+rd_en is legal; write and read paths are in separate always_ff blocks and update independent state (mem/wr_ptr_r vs rd_data/rd_ptr_r).'
+reset:
+  signal: rst_n
+  polarity: active_low
+  type: async
+doc_insights: []
+unresolved: []
+vip:
+  detected: false
+  files: []
+  engineer_response: n/a
+  notes: ''

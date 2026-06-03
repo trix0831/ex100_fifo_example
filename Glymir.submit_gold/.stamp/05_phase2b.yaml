@@ -1,0 +1,9 @@
+# Glymir/.stamp/<stage>.yaml — impl-ran provenance
+# Written by presim/lib/impl_stamp.py::write_stamp as the impl's last step.
+# Verified by presim/lib/stage_check.py via verify_stamp.
+stage: 05_phase2b
+timestamp: 2026-05-25T03:07:42Z
+impl_path: presim/src/skills/05_testplan_emit_conditions.py
+output_path: Glymir/presim_testplan.yaml
+output_size_bytes: 6783
+output_mtime_ns: 1779678462240494169

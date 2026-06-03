@@ -1,0 +1,19 @@
+# presim_preflight_scan.yaml — Stage 1 per-file classification sidecar
+# Consumed by Stage 02 (filelist_generate) to avoid re-classifying
+# the same files. If absent or malformed, 02 falls back gracefully.
+# Do not hand-edit; regenerated on every 01 run.
+
+metadata:
+  skill: 01_preflight_audit.impl.py
+  schema: preflight_scan.v2
+  generated_at: '2026-05-25T02:57:35Z'
+  root: /home/trix0831/mtk/Verification-Cloud/presim/examples/ex100_fifo
+  file_count: 1
+  reset_signal_detected: true
+files:
+  - rel: rtl/sync_fifo.sv
+    classification: rtl
+    modules_defined:
+      - sync_fifo
+    reset_signals_found:
+      - rst_n

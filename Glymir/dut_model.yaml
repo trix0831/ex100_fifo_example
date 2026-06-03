@@ -1,0 +1,59 @@
+module_name: sync_fifo
+source_file: /home/trix0831/mtk/Verification-Cloud/presim/examples/ex100_fifo/rtl/sync_fifo.sv
+parameters:
+- name: WIDTH
+  type_expr: int unsigned
+  default: '8'
+- name: DEPTH
+  type_expr: int unsigned
+  default: '16'
+ports:
+- direction: input
+  width: '1'
+  name: clk
+- direction: input
+  width: '1'
+  name: rst_n
+- direction: input
+  width: '1'
+  name: wr_en
+- direction: input
+  width: WIDTH
+  name: wr_data
+- direction: output
+  width: '1'
+  name: full
+- direction: input
+  width: '1'
+  name: rd_en
+- direction: output
+  width: WIDTH
+  name: rd_data
+- direction: output
+  width: '1'
+  name: empty
+localparams:
+- name: PTR_W
+  expr: $clog2(DEPTH)
+- name: CNT_W
+  expr: PTR_W + 1
+internal_state:
+- name: mem
+  cls: memory
+  type_decl: logic [WIDTH-1:0] mem [0:DEPTH-1]
+  instance_path: ''
+- name: wr_ptr_r
+  cls: pointer
+  type_decl: logic [CNT_W-1:0] wr_ptr_r
+  instance_path: ''
+- name: rd_ptr_r
+  cls: pointer
+  type_decl: logic [CNT_W-1:0] rd_ptr_r
+  instance_path: ''
+reset:
+  signal: rst_n
+  polarity: active_low
+  type: async
+  state_reset_values: []
+clocks:
+- clk

@@ -1,0 +1,69 @@
+digest_version: 1
+stage: 07a
+source: presim/src/skills/07a_tb_classify.impl.py
+single_source: "REJECTION_PATHS in 07a_validate.py \u2014 the validator catalog is\
+  \ the only schema source for Stage 7a Type-A fill. Edit there; the digest follows\
+  \ on next emission."
+schema_for_tb_fill_slot:
+  slot: tb_top_fill.tests[next]
+  test_id_enum:
+    slot: tb_fill.test.id
+    slot_family: enum
+    accepted_values:
+    - TEST_02
+    guidance: tb_top_fill.yaml `tests[].id:` must be [TEST_02]; got <your-emitted-value>.
+      Do not invent design-specific ids. The skeleton's $test$plusargs dispatcher
+      branches on this name verbatim.
+  task_name_enum:
+    slot: tb_fill.test.task_name
+    slot_family: enum
+    accepted_values:
+    - test_02_crv
+    guidance: tb_top_fill.yaml `tests[].task_name:` must be [test_02_crv]; got <your-emitted-value>.
+      The skeleton emits this task header verbatim; the merge step looks it up by
+      name to find the body region. Inventing a design-specific suffix (e.g. test_02_alu_crv)
+      breaks the lookup.
+  test_fields:
+    slot: tb_fill.test.fields
+    slot_family: field_shape
+    accepted_keys:
+    - expected
+    - id
+    - stimulus
+    - task_name
+    guidance: tb_top_fill.yaml `tests[i]:` must carry keys [expected, id, stimulus,
+      task_name]; got fields=[<your-emitted-value>]. Each entry needs all four fields;
+      the merge step refuses to leave any FILL marker un-filled. Body fields (`stimulus`,
+      `expected`) are SV procedural code as strings; the merge wraps them in begin/end.
+  do_reset_idle_shape:
+    slot: tb_fill.do_reset_idle.shape
+    slot_family: enum
+    accepted_values:
+    - dict_of_str_to_sv_expr
+    guidance: "tb_top_fill.yaml `do_reset_idle:` must be a mapping of input-direction\
+      \ port names to SV expression strings (e.g. `wr_en: \"1'b0\"`); shape token\
+      \ [dict_of_str_to_sv_expr], got <your-emitted-value>. Omit clk and the reset\
+      \ signal \u2014 they're driven separately by do_reset's body. Default is `'0`\
+      \ for unspecified ports."
+  stimulus_method_enum:
+    slot: tb_fill.stimulus_method
+    slot_family: enum
+    accepted_values:
+    - enumerated
+    - hold
+    - set_high
+    - set_low
+    - uniform
+    - urandom_range
+    - weighted_bool
+    guidance: "doc/stimulus_spec.yaml `signals[].method:` must be one of [enumerated,\
+      \ hold, set_high, set_low, uniform, urandom_range, weighted_bool]; got <your-emitted-value>.\
+      \ NOTE: catalog entry only \u2014 the validator currently silently skips unknown\
+      \ methods (an unknown method results in no assignment line being emitted for\
+      \ that signal). Catalog exists for prompt-time projection; raise-site adoption\
+      \ is deferred to avoid regressing existing doc/stimulus_spec.yaml files with\
+      \ typos that silently work today."
+  available_input_ports:
+  - wr_en
+  - wr_data
+  - rd_en

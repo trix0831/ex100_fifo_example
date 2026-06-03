@@ -1,0 +1,9 @@
+# Glymir/.stamp/<stage>.yaml — impl-ran provenance
+# Written by presim/lib/impl_stamp.py::write_stamp as the impl's last step.
+# Verified by presim/lib/stage_check.py via verify_stamp.
+stage: 04_dut_model
+timestamp: 2026-05-25T02:58:09Z
+impl_path: presim/src/skills/04_design_checkpoint.impl.py
+output_path: Glymir/dut_model.yaml
+output_size_bytes: 1097
+output_mtime_ns: 1779677889486370731

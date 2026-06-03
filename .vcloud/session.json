@@ -1,0 +1,110 @@
+{
+  "latest_targets": [
+    {
+      "target_id": "d42cb8ba-4a6d-4435-a9cb-e477d9203946",
+      "frontend": "vcs",
+      "launcher_name": "simv",
+      "cwd": "/home/trix0831/mtk/forbenchmark/Verification-Cloud/presim/examples/ex100_fifo"
+    },
+    {
+      "target_id": "afee4ec8-ae5c-4354-bd26-59da812e388d",
+      "frontend": "vcs",
+      "launcher_name": "simv",
+      "cwd": "/home/trix0831/mtk/forbenchmark/Verification-Cloud/presim/examples/ex100_fifo"
+    },
+    {
+      "target_id": "2c2d6717-6100-4aed-b954-107f067b8c5c",
+      "frontend": "vcs",
+      "launcher_name": "simv",
+      "cwd": "/home/trix0831/mtk/forbenchmark/Verification-Cloud/presim/examples/ex100_fifo"
+    },
+    {
+      "target_id": "bd505dd4-471c-451e-9386-cc9e59b3ce0d",
+      "frontend": "vcs",
+      "launcher_name": "simv",
+      "cwd": "/home/trix0831/mtk/forbenchmark/Verification-Cloud/presim/examples/ex100_fifo"
+    },
+    {
+      "target_id": "7567a8ff-8ce3-4e2d-b1cf-c03dcfb945d1",
+      "frontend": "vcs",
+      "launcher_name": "simv",
+      "cwd": "/home/trix0831/mtk/forbenchmark/Verification-Cloud/presim/examples/ex100_fifo"
+    },
+    {
+      "target_id": "ef59533a-3a0b-4fd0-9468-71097ba4a869",
+      "frontend": "vcs",
+      "launcher_name": "simv",
+      "cwd": "/home/trix0831/mtk/forbenchmark/Verification-Cloud/presim/examples/ex100_fifo"
+    },
+    {
+      "target_id": "facedf36-2ee7-440b-b071-78e2a2022b86",
+      "frontend": "vcs",
+      "launcher_name": "simv",
+      "cwd": "/home/trix0831/mtk/forbenchmark/Verification-Cloud/presim/examples/ex100_fifo"
+    },
+    {
+      "target_id": "f0904222-ce08-4c68-9709-a158f38b4fd2",
+      "frontend": "vcs",
+      "launcher_name": "simv",
+      "cwd": "/home/trix0831/mtk/Verification-Cloud/presim/examples/ex100_fifo"
+    }
+  ],
+  "latest_runs": [
+    {
+      "target_id": "d42cb8ba-4a6d-4435-a9cb-e477d9203946",
+      "seed_count": 10,
+      "status": "DISPATCHED",
+      "message": "",
+      "dashboard_url": ""
+    },
+    {
+      "target_id": "afee4ec8-ae5c-4354-bd26-59da812e388d",
+      "seed_count": 10,
+      "status": "SUCCESS",
+      "message": "",
+      "dashboard_url": ""
+    },
+    {
+      "target_id": "2c2d6717-6100-4aed-b954-107f067b8c5c",
+      "seed_count": 10,
+      "status": "SUCCESS",
+      "message": "",
+      "dashboard_url": ""
+    },
+    {
+      "target_id": "bd505dd4-471c-451e-9386-cc9e59b3ce0d",
+      "seed_count": 10,
+      "status": "SUCCESS",
+      "message": "",
+      "dashboard_url": ""
+    },
+    {
+      "target_id": "7567a8ff-8ce3-4e2d-b1cf-c03dcfb945d1",
+      "seed_count": 10,
+      "status": "SUCCESS",
+      "message": "",
+      "dashboard_url": ""
+    },
+    {
+      "target_id": "ef59533a-3a0b-4fd0-9468-71097ba4a869",
+      "seed_count": 10,
+      "status": "SUCCESS",
+      "message": "",
+      "dashboard_url": ""
+    },
+    {
+      "target_id": "facedf36-2ee7-440b-b071-78e2a2022b86",
+      "seed_count": 10,
+      "status": "SUCCESS",
+      "message": "",
+      "dashboard_url": ""
+    },
+    {
+      "target_id": "f0904222-ce08-4c68-9709-a158f38b4fd2",
+      "seed_count": 10,
+      "status": "SUCCESS",
+      "message": "",
+      "dashboard_url": ""
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+# Glymir/.stamp/<stage>.yaml — impl-ran provenance
+# Written by presim/lib/impl_stamp.py::write_stamp as the impl's last step.
+# Verified by presim/lib/stage_check.py via verify_stamp.
+stage: 06a
+timestamp: 2026-05-25T03:07:55Z
+impl_path: presim/src/skills/06a_coverage_instrument.impl.py
+output_path: Glymir/instr/presim_cov_top.sv
+output_size_bytes: 6460
+output_mtime_ns: 1779678475251272704

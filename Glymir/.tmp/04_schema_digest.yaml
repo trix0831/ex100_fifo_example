@@ -1,0 +1,85 @@
+digest_version: 1
+stage: '04'
+source: presim/src/skills/04_design_checkpoint.impl.py
+single_source: "REJECTION_PATHS in 04_design_understanding_emit.py \u2014 the validator\
+  \ catalog is the only schema source for Stage 04. Edit there; the digest follows\
+  \ on next emission."
+schema_for_state_element_slot:
+  slot: design_understanding.state_elements[next]
+  role_enum:
+    slot: state_element.role
+    slot_family: enum
+    accepted_values:
+    - counter
+    - data_register
+    - flag
+    - memory
+    - other
+    - pointer
+    guidance: design_understanding.yaml `state_elements[].role:` must be one of [counter,
+      data_register, flag, memory, other, pointer]; got <your-emitted-value>. `memory`
+      = unpacked array (e.g. mem[DEPTH]); `pointer` = address/index (e.g. wr_ptr);
+      `counter` = monotonically advancing scalar; `flag` = 1-bit status (full/empty/valid/ready);
+      `data_register` = scalar data hold; `other` for genuinely-not-fitting cases.
+  behavior_enum:
+    slot: state_element.behavior
+    slot_family: enum
+    accepted_values:
+    - combinational
+    - registered
+    - wire_assign
+    guidance: design_understanding.yaml `state_elements[].behavior:` must be one of
+      [combinational, registered, wire_assign]; got <your-emitted-value>. `registered`
+      = driven in always_ff (one-cycle latency); `combinational` = driven by an `always_comb`
+      block; `wire_assign` = driven by an `assign` statement (zero-cycle latency,
+      not a register).
+  available_signal_names:
+  - clk
+  - empty
+  - full
+  - mem
+  - rd_data
+  - rd_en
+  - rd_ptr_r
+  - rst_n
+  - wr_data
+  - wr_en
+  - wr_ptr_r
+schema_for_reset_slot:
+  slot: design_understanding.reset
+  polarity_enum:
+    slot: reset.polarity
+    slot_family: enum
+    accepted_values:
+    - active_high
+    - active_low
+    guidance: design_understanding.yaml `reset.polarity:` must be one of [active_high,
+      active_low]; got <your-emitted-value>. Phase 1 prefills this from file_map.yaml's
+      reset detection; the LLM should not need to author it from scratch.
+  type_enum:
+    slot: reset.type
+    slot_family: enum
+    accepted_values:
+    - async
+    - sync
+    guidance: design_understanding.yaml `reset.type:` must be one of [async, sync];
+      got <your-emitted-value>. Phase 1 prefills from file_map.yaml; the LLM only
+      re-authors when file_map's detection was ambiguous.
+schema_for_unresolved_slot:
+  slot: design_understanding.unresolved[next]
+  engineer_response_enum:
+    slot: unresolved.engineer_response
+    slot_family: enum
+    accepted_values:
+    - deferred
+    - pending
+    - tested
+    - waived
+    guidance: design_understanding.yaml `unresolved[].engineer_response:` is one of
+      the canonical labels [deferred, pending, tested, waived] OR a free-form string
+      the engineer authored to refine the disposition; got <your-emitted-value>. Phase
+      2 emits `pending` initially; the engineer's downstream dialogue patches the
+      field via the Q&A upsert helper (Step 5b's Path-B atomic mutation per A11's
+      review).
+  qid_regex: ^GQ-[a-z0-9](?:[a-z0-9-]*[a-z0-9])?$
+  free_form_allowed: true

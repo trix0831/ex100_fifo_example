@@ -1,0 +1,139 @@
+digest_version: 1
+stage: '05'
+source: presim/src/skills/05_testplan_emit_conditions.py
+single_source: "REJECTION_PATHS in 05_testplan_emit_conditions.py \u2014 the validator\
+  \ catalog is the only schema source. Edit there; the digest follows on next emission."
+schema_for_bin_slot:
+  slot: coverage_model.<state|cross|transition>.<any>.bins[next]
+  kind:
+    slot: bin.kind
+    slot_family: enum
+    accepted_values:
+    - and
+    - eq
+    - neq
+    - not
+    - or
+    - range
+    - raw
+    guidance: 'coverage bin `kind:` must be one of [and, eq, neq, not, or, range,
+      raw]; got <your-emitted-value>. If you need cross-group composition, today the
+      only path is kind=raw (gated by Q&A approval). First-class kind=cross_group
+      is tracked in #94.'
+  field_shapes:
+    range:
+      slot: bin.kind=range.fields
+      slot_family: field_shape
+      accepted_keys:
+      - max
+      - min
+      - signal
+      guidance: "kind=range bin requires keys [max, min, signal] (and optionally `slice:`);\
+        \ got fields=[<your-emitted-value>]. The schema uses `min:` / `max:` \u2014\
+        \ NOT `lo:`/`hi:`. The ex200 patch-ladder that #93 exists to prevent stemmed\
+        \ from this exact mistake."
+  available_sibling_labels: []
+  available_dut_signals:
+  - clk
+  - empty
+  - full
+  - mem
+  - rd_data
+  - rd_en
+  - rd_ptr_r
+  - rst_n
+  - wr_data
+  - wr_en
+  - wr_ptr_r
+slang_context_assertion:
+  slot: <kind=raw>.condition[context=assertion]
+  context: assertion
+  wrapper_template: "module _slang_check;\n  parameter int unsigned WIDTH = 8;\n \
+    \ parameter int unsigned DEPTH = 16;\n  logic clk;\n  logic rst_n;\n  logic wr_en;\n\
+    \  logic [WIDTH-1:0] wr_data;\n  logic full;\n  logic rd_en;\n  logic [WIDTH-1:0]\
+    \ rd_data;\n  logic empty;\n  logic [31:0] mem;\n  logic [31:0] wr_ptr_r;\n  logic\
+    \ [31:0] rd_ptr_r;\n  assert property (@(posedge clk) <EXPRESSION>);\nendmodule\n"
+  available_dut_signals:
+  - clk
+  - empty
+  - full
+  - mem
+  - rd_data
+  - rd_en
+  - rd_ptr_r
+  - rst_n
+  - wr_data
+  - wr_en
+  - wr_ptr_r
+  gotchas:
+    slot: kind=raw.condition
+    slot_family: raw_condition
+    gotcha_categories:
+    - signal_not_in_namespace
+    - syntax_error
+    - temporal_in_covergroup
+    - type_or_width_mismatch
+    guidance: "kind=raw `condition:` is a free-form SV expression embedded in either\
+      \ an `assert property` (assertion context) or a `wire` assignment (covergroup\
+      \ context). slang --lint-only checks the wrapper module before the condition\
+      \ is auto-approved; auto-approval requires a clean lint pass.\n\nCommon gotchas\
+      \ (signal_not_in_namespace, syntax_error, temporal_in_covergroup, type_or_width_mismatch):\n\
+      - signal_not_in_namespace: every identifier in the expression must be in `available_dut_signals`\
+      \ below (ports / internal_state / obs_signals / ref_model.confirmed). Bare names\
+      \ not in that set are silently typed as implicit nets by Verilog-1995 rules\
+      \ and slang flags them.\n- syntax_error: SV operator precedence and bit-vector\
+      \ literal syntax (`4'b0001`, `8'h0F`, `32'd42`). slang reports the column number;\
+      \ the runtime rejection echoes slang's diagnostic verbatim.\n- temporal_in_covergroup:\
+      \ `$past` / `$rose` / `$fell` / `$stable` are legal only in assertion context\
+      \ \u2014 covergroups have no implicit clock. For temporal coverage use a structured\
+      \ kind=past_eq in an assertion instead, or restate the property as a transition\
+      \ bin.\n- type_or_width_mismatch: comparing a 32-bit signal to `8'h0F` produces\
+      \ a width-mismatch warning; pad literals to the signal's declared width per\
+      \ the wrapper_template's logic-width declarations.\n\nLast slang diagnostic\
+      \ (if any): <your-emitted-value>"
+slang_context_covergroup:
+  slot: <kind=raw>.condition[context=covergroup]
+  context: covergroup
+  wrapper_template: "module _slang_check;\n  parameter int unsigned WIDTH = 8;\n \
+    \ parameter int unsigned DEPTH = 16;\n  logic clk;\n  logic rst_n;\n  logic wr_en;\n\
+    \  logic [WIDTH-1:0] wr_data;\n  logic full;\n  logic rd_en;\n  logic [WIDTH-1:0]\
+    \ rd_data;\n  logic empty;\n  logic [31:0] mem;\n  logic [31:0] wr_ptr_r;\n  logic\
+    \ [31:0] rd_ptr_r;\n  wire _cov_expr = (<EXPRESSION>);\nendmodule\n"
+  available_dut_signals:
+  - clk
+  - empty
+  - full
+  - mem
+  - rd_data
+  - rd_en
+  - rd_ptr_r
+  - rst_n
+  - wr_data
+  - wr_en
+  - wr_ptr_r
+  gotchas:
+    slot: kind=raw.condition
+    slot_family: raw_condition
+    gotcha_categories:
+    - signal_not_in_namespace
+    - syntax_error
+    - temporal_in_covergroup
+    - type_or_width_mismatch
+    guidance: "kind=raw `condition:` is a free-form SV expression embedded in either\
+      \ an `assert property` (assertion context) or a `wire` assignment (covergroup\
+      \ context). slang --lint-only checks the wrapper module before the condition\
+      \ is auto-approved; auto-approval requires a clean lint pass.\n\nCommon gotchas\
+      \ (signal_not_in_namespace, syntax_error, temporal_in_covergroup, type_or_width_mismatch):\n\
+      - signal_not_in_namespace: every identifier in the expression must be in `available_dut_signals`\
+      \ below (ports / internal_state / obs_signals / ref_model.confirmed). Bare names\
+      \ not in that set are silently typed as implicit nets by Verilog-1995 rules\
+      \ and slang flags them.\n- syntax_error: SV operator precedence and bit-vector\
+      \ literal syntax (`4'b0001`, `8'h0F`, `32'd42`). slang reports the column number;\
+      \ the runtime rejection echoes slang's diagnostic verbatim.\n- temporal_in_covergroup:\
+      \ `$past` / `$rose` / `$fell` / `$stable` are legal only in assertion context\
+      \ \u2014 covergroups have no implicit clock. For temporal coverage use a structured\
+      \ kind=past_eq in an assertion instead, or restate the property as a transition\
+      \ bin.\n- type_or_width_mismatch: comparing a 32-bit signal to `8'h0F` produces\
+      \ a width-mismatch warning; pad literals to the signal's declared width per\
+      \ the wrapper_template's logic-width declarations.\n\nLast slang diagnostic\
+      \ (if any): <your-emitted-value>"

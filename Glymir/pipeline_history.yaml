@@ -1,0 +1,111 @@
+# pipeline_history.yaml — Glymir pipeline iteration journal
+# Each entry records one stage completion. Read by skill_generate
+# Step 0 to determine routing on re-entry.
+#
+# Machine-written, machine-read. If you edit by hand, keep the
+# flat list-of-dicts format exactly: '- stage: ...' starts each
+# entry, indented 'key: value' lines follow. No nested structures.
+#
+# Format: flat YAML list, newest entry last.
+
+- stage: "02"
+  time: "2026-05-25T02:56:37Z"
+  trigger: user-requested full pipeline run
+  result: PASS
+  detail: file_map.yaml written; top=sync_fifo
+  inputs_hash: 8472cece1a69b12a
+
+- stage: "01"
+  time: "2026-05-25T02:57:35Z"
+  trigger: user-requested full pipeline run
+  result: PASS
+  detail: "HOLD: 1 WARN (no testplan — will generate in Stage 05), 2 INFO"
+  inputs_hash: a3cbe2049d56ddd6
+  rtl_hash: 5d0c068da665b22b
+
+- stage: "04"
+  time: "2026-05-25T02:59:27Z"
+  trigger: user-requested full pipeline run
+  result: PASS
+  detail: "sync_fifo; 3 state elements (mem/wr_ptr_r/rd_ptr_r); 0 open questions; vip: n/a"
+  inputs_hash: a9e604d985c4c768
+
+- stage: "05"
+  time: "2026-05-25T03:06:54Z"
+  trigger: user-requested full pipeline run
+  result: PASS
+  detail: "presim_testplan.yaml: 2 tests (directed_vcd + crv_protocol_stress); 1 state group; 2 transitions; 1 cross; 2 assertions (AST_01 class1, AST_02 class2); 0 obs_ports"
+  inputs_hash: d40379f76f64f5c9
+
+- stage: "05"
+  time: "2026-05-25T03:07:42Z"
+  trigger: user-requested full pipeline run
+  result: PASS
+  detail: "presim_testplan.yaml: 2 tests; 1 state group; 2 transitions; 1 cross; 2 assertions; 0 obs_ports"
+  inputs_hash: d40379f76f64f5c9
+
+- stage: 06a
+  time: "2026-05-25T03:07:55Z"
+  trigger: user-requested full pipeline run
+  result: PASS
+  detail: presim_cov_top.sv generated; 1 covergroup (COV_STATE_01); 2 transitions; 1 cross
+  inputs_hash: aef387d59602f527
+
+- stage: 06b
+  time: "2026-05-25T03:08:23Z"
+  trigger: user-requested full pipeline run
+  result: PASS
+  detail: "presim_ast_top.sv: 2 assertions (AST_01 class1, AST_02 class2); 0 deferred; slang lint skipped (not installed)"
+  inputs_hash: 3843ef50e92e44a3
+
+- stage: 06c
+  time: "2026-05-25T03:08:34Z"
+  trigger: user-requested full pipeline run
+  result: PASS
+  detail: presim_parse.py courier generated; 0 obs_ports
+  inputs_hash: ba82e08cb407c115
+
+- stage: 07a
+  time: "2026-05-25T03:09:30Z"
+  trigger: user-requested full pipeline run
+  result: PASS
+  detail: "tb_top.sv: Type A (generated from scratch); 2 tests; 0 obs_ports"
+  inputs_hash: 48ac03639fc4a4a9
+
+- stage: 07a
+  time: "2026-05-25T03:13:23Z"
+  trigger: Glymir Advisor Phase 2b merge successful
+  result: PASS
+  detail: "TB classify+fill complete: tb_top.sv merged from skeleton+fill YAML; slang lint skipped (not installed)"
+  inputs_hash: 48ac03639fc4a4a9
+
+- stage: 07c
+  time: "2026-05-25T03:13:49Z"
+  trigger: Glymir Advisor full pipeline run
+  result: PASS
+  detail: presim_sim_top.sv generated; dut=sync_fifo obs=0 cov_ports=8 ast_ports=4
+  inputs_hash: 0677a70a934ec1ca
+
+- stage: 09a
+  time: "2026-05-25T03:15:22Z"
+  trigger: Glymir Advisor full pipeline run
+  result: PASS
+  detail: "09a workspace validation: 10/10 checks passed; compile evidence present; audit gate PASS"
+
+- stage: 09b
+  time: "2026-05-25T03:15:52Z"
+  trigger: Glymir Advisor full pipeline run
+  result: PASS
+  detail: obfuscation complete; Glymir.submit/ written; internal=4 external=1; VIP map empty
+
+- stage: 09c
+  time: "2026-05-25T03:16:07Z"
+  trigger: Glymir Advisor full pipeline run
+  result: PASS
+  detail: final check passed attempt 1; 2 advisory WARNs (canonical task name check in obfuscated TB — expected after obfuscation)
+
+- stage: 09d
+  time: "2026-05-25T03:16:19Z"
+  trigger: Glymir Advisor full pipeline run
+  result: PASS
+  detail: Glymir.submit/ sealed; independent compile PASS; 47 files packaged; 2 advisory canonical-task WARNs (non-blocking)

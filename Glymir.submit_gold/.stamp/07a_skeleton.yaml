@@ -1,0 +1,9 @@
+# Glymir/.stamp/<stage>.yaml — impl-ran provenance
+# Written by presim/lib/impl_stamp.py::write_stamp as the impl's last step.
+# Verified by presim/lib/stage_check.py via verify_stamp.
+stage: 07a_skeleton
+timestamp: 2026-05-25T03:08:42Z
+impl_path: presim/src/skills/07a_tb_classify.impl.py
+output_path: Glymir/tb/tb_top.sv.skeleton.sv
+output_size_bytes: 5935
+output_mtime_ns: 1779678522549288880

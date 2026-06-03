@@ -1,0 +1,15 @@
+--cc
+--coverage
+--trace
+--timing
+-Wno-fatal
+-Wfuture-PROCASSINIT
++define+PRESIM_INSTRUMENTATION
+--top-module
+presim_sim_top
+--Mdir
+Glymir.submit/sim_build
+-f
+Glymir.submit/flist/filelist_full.f
+--exe
+--main

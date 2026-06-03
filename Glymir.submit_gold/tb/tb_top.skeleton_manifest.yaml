@@ -1,0 +1,17 @@
+# Skeleton manifest — structural summary for the fill sub-agent.
+# Generated alongside tb_top.sv.skeleton.sv by 07a Phase 1.
+# The fill sub-agent reads THIS file, not the .sv skeleton.
+
+tests:
+  - id: TEST_01
+    task_name: test_01_directed_vcd
+    type: directed
+    source: vcd
+  - id: TEST_02
+    task_name: test_02_crv
+    type: constrained_random
+
+do_reset_idle_ports:
+  - wr_en
+  - wr_data
+  - rd_en
